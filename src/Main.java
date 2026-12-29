@@ -1,117 +1,115 @@
 import java.util.Scanner;
 
 public class Main {
-    private static String getOnes(int number) {
-        switch (number) {
+    private static String readOnes(int digit) {
+        switch (digit) {
+            case 0:
+                return "zero";
             case 1:
-                return "One";
+                return "one";
             case 2:
-                return "Two";
+                return "two";
             case 3:
-                return "Three";
+                return "three";
             case 4:
-                return "Four";
+                return "four";
             case 5:
-                return "Five";
+                return "five";
             case 6:
-                return "Six";
+                return "six";
             case 7:
-                return "Seven";
+                return "seven";
             case 8:
-                return "Eight";
+                return "eight";
             case 9:
-                return "Nine";
-            case 10:
-                return "Ten";
-            case 11:
-                return "Eleven";
-            case 12:
-                return "Twelve";
-            case 13:
-                return "Thirteen";
-            case 14:
-                return "Fourteen";
-            case 15:
-                return "Fifteen";
-            case 16:
-                return "Sixteen";
-            case 17:
-                return "Seventeen";
-            case 18:
-                return "Eighteen";
-            case 19:
-                return "Nineteen";
+                return "nine";
             default:
                 return "";
         }
     }
 
-    private static String getTens(int number) {
+    private static String readTeens(int number) {
         switch (number) {
-            case 2:
-                return "Twenty";
-            case 3:
-                return "Thirty";
-            case 4:
-                return "Forty";
-            case 5:
-                return "Fifty";
-            case 6:
-                return "Sixty";
-            case 7:
-                return "Seventy";
-            case 8:
-                return "Eighty";
-            case 9:
-                return "Ninety";
+            case 10:
+                return "ten";
+            case 11:
+                return "eleven";
+            case 12:
+                return "twelve";
+            case 13:
+                return "thirteen";
+            case 14:
+                return "fourteen";
+            case 15:
+                return "fifteen";
+            case 16:
+                return "sixteen";
+            case 17:
+                return "seventeen";
+            case 18:
+                return "eighteen";
+            case 19:
+                return "nineteen";
             default:
                 return "";
         }
     }
 
-    public static String convert(long number) {
-        if (number == 0)
-            return "Zero";
-        if (number < 0)
-            return "Negative " + convert(-number);
+    private static String readTens(int ten) {
+        switch (ten) {
+            case 2:
+                return "twenty";
+            case 3:
+                return "thirty";
+            case 4:
+                return "forty";
+            case 5:
+                return "fifty";
+            case 6:
+                return "sixty";
+            case 7:
+                return "seventy";
+            case 8:
+                return "eighty";
+            case 9:
+                return "ninety";
+            default:
+                return "";
+        }
+    }
 
-        String result = "";
+    public static String convert(int number) {
+        if (number < 0 || number > 999) {
+            return "out of ability";
+        }
+        if (number < 10) {
+            return readOnes(number);
+        }
+        if (number < 20) {
+            return readTeens(number);
+        }
+        if (number < 100) {
+            int ten = number / 10;
+            int one = number % 10;
+            if (one == 0) {
+                return readTens(ten);
+            }
+            return readTens(ten) + " " + readOnes(one);
+        }
 
-        if (number >= 1_000_000_000) {
-            result += convert(number / 1_000_000_000) + " Billion and ";
-            number %= 1_000_000_000;
+        int hundred = number / 100;
+        int remainder = number % 100;
+        if (remainder == 0) {
+            return readOnes(hundred) + " hundred";
         }
-        if (number >= 1_000_000) {
-            result += convert(number / 1_000_000) + " Million and ";
-            number %= 1_000_000;
-        }
-        if (number >= 1_000) {
-            result += convert(number / 1_000) + " Thousand and ";
-            number %= 1_000;
-        }
-        if (number >= 100) {
-            result += getOnes((int) (number / 100)) + " Hundred and ";
-            number %= 100;
-        }
-        if (number >= 20) {
-            result += getTens((int) (number / 10)) + " ";
-            number %= 10;
-        }
-        if (number > 0) {
-            result += getOnes((int) number);
-        }
-        return result.trim();
+        return readOnes(hundred) + " hundred and " + convert(remainder);
     }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter your number from 0-999: ");
-        long number = scanner.nextInt();
-        if (number < 0 || number > 999) {
-            System.out.println("Invalid number. Please enter a number between 0 and 999.");
-        } else {
-            System.out.println(convert(number));
-        }
+        int number = scanner.nextInt();
+        System.out.println(convert(number));
         scanner.close();
     }
 }
