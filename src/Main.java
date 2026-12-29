@@ -1,17 +1,73 @@
 import java.util.Scanner;
 
 public class Main {
-    private static final String[] ones = {
-            "", "One", "Two", "Three", "Four", "Five",
-            "Six", "Seven", "Eight", "Nine", "Ten",
-            "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen",
-            "Sixteen", "Seventeen", "Eighteen", "Nineteen"
-    };
+    private static String getOnes(int number) {
+        switch (number) {
+            case 1:
+                return "One";
+            case 2:
+                return "Two";
+            case 3:
+                return "Three";
+            case 4:
+                return "Four";
+            case 5:
+                return "Five";
+            case 6:
+                return "Six";
+            case 7:
+                return "Seven";
+            case 8:
+                return "Eight";
+            case 9:
+                return "Nine";
+            case 10:
+                return "Ten";
+            case 11:
+                return "Eleven";
+            case 12:
+                return "Twelve";
+            case 13:
+                return "Thirteen";
+            case 14:
+                return "Fourteen";
+            case 15:
+                return "Fifteen";
+            case 16:
+                return "Sixteen";
+            case 17:
+                return "Seventeen";
+            case 18:
+                return "Eighteen";
+            case 19:
+                return "Nineteen";
+            default:
+                return "";
+        }
+    }
 
-    private static final String[] tens = {
-            "", "", "Twenty", "Thirty", "Forty", "Fifty",
-            "Sixty", "Seventy", "Eighty", "Ninety"
-    };
+    private static String getTens(int number) {
+        switch (number) {
+            case 2:
+                return "Twenty";
+            case 3:
+                return "Thirty";
+            case 4:
+                return "Forty";
+            case 5:
+                return "Fifty";
+            case 6:
+                return "Sixty";
+            case 7:
+                return "Seventy";
+            case 8:
+                return "Eighty";
+            case 9:
+                return "Ninety";
+            default:
+                return "";
+        }
+    }
 
     public static String convert(long number) {
         if (number == 0)
@@ -34,15 +90,15 @@ public class Main {
             number %= 1_000;
         }
         if (number >= 100) {
-            result += ones[(int) number / 100] + " Hundred and ";
+            result += getOnes((int) (number / 100)) + " Hundred and ";
             number %= 100;
         }
         if (number >= 20) {
-            result += tens[(int) number / 10] + " ";
+            result += getTens((int) (number / 10)) + " ";
             number %= 10;
         }
         if (number > 0) {
-            result += ones[(int) number];
+            result += getOnes((int) number);
         }
         return result.trim();
     }
